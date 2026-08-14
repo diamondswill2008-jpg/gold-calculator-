@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黃金損益計算器</title>
+<style>body{margin:0;background:#f6f6f6;font-family:Arial,"Noto Sans TC",sans-serif;color:#222}.main{max-width:520px;margin:auto;padding:20px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 3px 15px #0001}h1{text-align:center;margin:0 0 8px;font-size:27px}.tip{text-align:center;color:#777;font-size:14px;margin-bottom:22px}label{display:block;font-weight:bold;margin:16px 0 7px}input{width:100%;box-sizing:border-box;padding:14px;border:1px solid #ddd;border-radius:11px;font-size:18px}button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:11px;font-size:18px;font-weight:bold}.result{margin-top:22px;border-top:1px solid #eee;padding-top:18px}.row{display:flex;justify-content:space-between;padding:10px 0;font-size:17px}.big{font-size:27px;font-weight:bold}.green{color:#16803a}.red{color:#c62828}.target{margin-top:20px;padding-top:18px;border-top:1px solid #eee}small{display:block;color:#888;line-height:1.6;margin-top:18px}</style></head>
+<body><div class="main"><div class="card"><h1>🟡 黃金損益計算器</h1><div class="tip">只要輸入 4 個數字，就能知道賺多少</div>
+<label>① 黃金重量（兩）</label><input id="weight" type="number" step="0.01" value="3">
+<label>② 平均買入價（元／兩）</label><input id="buy" type="number" value="186000">
+<label>③ 目前金價（元／兩）</label><input id="now" type="number" value="210000">
+<label>④ 手續費（元）</label><input id="fee" type="number" value="0">
+<button onclick="calculate()">開始計算</button>
+<div class="result"><div class="row"><span>投入成本</span><strong id="cost"></strong></div><div class="row"><span>目前市值</span><strong id="value"></strong></div><div class="row"><span>目前損益</span><strong id="profit" class="big"></strong></div><div class="row"><span>報酬率</span><strong id="roi"></strong></div></div>
+<div class="target"><label>🎯 如果金價漲到多少？</label><input id="target" type="number" value="230000"><div class="row"><span>預估獲利</span><strong id="targetProfit" class="big"></strong></div></div>
+<button onclick="clearAll()">清除重填</button><small>※ 僅供試算。實際交易會受到買賣價差、回收價格及手續費影響。</small></div></div>
+<script>
+function num(id){return Number(document.getElementById(id).value)||0}function money(n){return "NT$ "+Math.round(n).toLocaleString("zh-TW")}function setProfit(el,n){el.textContent=(n>=0?"+":"")+money(n);el.className="big "+(n>=0?"green":"red")}
+function calculate(){const w=num("weight"),buy=num("buy"),now=num("now"),fee=num("fee"),cost=w*buy+fee,value=w*now,profit=value-cost;document.getElementById("cost").textContent=money(cost);document.getElementById("value").textContent=money(value);setProfit(document.getElementById("profit"),profit);document.getElementById("roi").textContent=(cost?(profit/cost*100).toFixed(2):"0.00")+"%";setProfit(document.getElementById("targetProfit"),w*num("target")-cost)}
+function clearAll(){["weight","buy","now","target"].forEach(id=>document.getElementById(id).value="");document.getElementById("fee").value="0";["cost","value","profit","roi","targetProfit"].forEach(id=>document.getElementById(id).textContent="")}calculate();
+</script></body></html>
